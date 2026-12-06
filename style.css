@@ -196,6 +196,7 @@ figure.photo.ai img{aspect-ratio:16/9;object-fit:cover}
 .gallery .strip{grid-template-columns:1fr}
 .postlist li{flex-direction:column}.postlist .thumb{flex:none;width:100%}
 }
+.figures-stale{border-color:#1a1464;background:#fff8e6}
 /* PRINT */
 @media print{
 body{background:#fff;color:#000}

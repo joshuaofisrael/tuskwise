@@ -35,6 +35,41 @@ CONSENT_CSS = ("<style>#mtm-consent{position:fixed;left:1rem;right:1rem;bottom:1
                "#mtm-consent button:focus-visible{outline:3px solid #ff3b7a;outline-offset:2px}</style>")
 CF_BEACON_TOKEN = "7d94343603ce4dd49e0a4807313dcc5b"    # Cloudflare Web Analytics beacon token; empty = no beacon emitted
 INDEXNOW_KEY = "e431c862123afb33b22681739bf0f4c8"
+
+# Population and Red List claims. figures_checked is the last date those sources were opened.
+# The next check is due six calendar months later. Past that date the page keeps its numbers
+# and shows a visible past review label. It stays indexable. Do not invent a new check date.
+FIGURES_REVIEW_MONTHS = 6
+REQUIRE_FIGURES = [
+    "index.html",
+    "conservation.html",
+    "african-forest-elephant.html",
+    "african-savanna-elephant.html",
+    "african-vs-asian-elephant.html",
+    "asian-elephant.html",
+    "blog/how-many-elephants-are-left.html",
+    "blog/is-it-ethical-to-ride-elephants.html",
+    "teachers/elephant-species-fact-sheet.html",
+]
+# Retired URLs. Full previous files live under _archive/ (not published).
+# Do not put a # fragment in the _redirects destination: that file treats # as a comment.
+# link_href may include a fragment for the HTML fallback.
+REDIRECTS = [
+    {
+        "src": "/blog/why-do-elephants-have-tusks.html",
+        "dest": "/anatomy.html",
+        "link": "/anatomy.html#tusks",
+        "h1": "This page has moved",
+        "blurb": "This short post repeated the tusk section of the anatomy guide and did not add a separate study. The guide is the page to use.",
+    },
+    {
+        "src": "/editorial-policy.html",
+        "dest": "/disclosure.html",
+        "link": "/disclosure.html",
+        "h1": "This page has moved",
+        "blurb": "The editorial and sourcing policy is the full statement of how TuskWise writes and checks pages. This short page repeated it.",
+    },
+]
 FORM_EMAIL = "joshuaofisrael@gmail.com"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -98,7 +133,6 @@ AI_PAGES = {
  "blog/why-is-elephant-skin-so-wrinkly.html": "dust-bath",
  "blog/how-many-toes-and-toenails-do-elephants-have.html": "elephant-foot-sand",
  "blog/what-is-musth-in-elephants.html": "elephant-tusks-hero",
- "blog/why-do-elephants-have-tusks.html": "elephant-tusks-hero",
  "conservation.html": "herd-walking", "intelligence.html": "portrait-eye", "faq.html": "herd-waterhole",
  "elephant-sanctuary-checklist.html": "asian-forest-wild", "about.html": "herd-waterhole",
  "blog/index.html": "herd-waterhole",
@@ -252,6 +286,31 @@ def nice_date(d):
     dt = datetime.date.fromisoformat(d)
     return f"{dt.day} {dt.strftime('%B %Y')}"
 
+def add_months(d, months):
+    month = d.month - 1 + months
+    year = d.year + month // 12
+    month = month % 12 + 1
+    dim = [31, 29 if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) else 28,
+           31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+    return datetime.date(year, month, min(d.day, dim))
+
+def figures_note(p, today=None):
+    checked = p.get("figures_checked")
+    if not checked:
+        return ""
+    dt = datetime.date.fromisoformat(checked)
+    due = add_months(dt, FIGURES_REVIEW_MONTHS)
+    today = today or datetime.date.today()
+    checked_s = nice_date(checked)
+    due_s = nice_date(due.isoformat())
+    if today > due:
+        return (f'<p class="callout figures-stale" id="figures-review"><b>Past review date.</b> '
+                f'Population and status figures on this page were last checked on {checked_s}. '
+                f'They were due for another check by {due_s}. These remain the last published estimates '
+                f'the {SITE_NAME} editorial team verified. Each number still names the report year it comes from.</p>')
+    return (f'<p class="callout" id="figures-review">Population and status figures on this page were checked on {checked_s}. '
+            f'The next check is due by {due_s}. Each number names the report year it comes from.</p>')
+
 # Small decorative doodle (original): elephant footprints and a leaf, hidden from assistive tech.
 PRINTS = ('<svg class="prints" viewBox="0 0 132 24" aria-hidden="true" focusable="false">'
           '<defs><g id="fp"><ellipse cx="0" cy="2" rx="7" ry="6.5" fill="#1f4bff"/>'
@@ -274,7 +333,7 @@ def head(p, canonical, prefix, noindex=False, absolute=False):
     h.append(f"<title>{esc(title)}</title><meta name=\"description\" content=\"{esc(desc)}\">")
     if noindex:
         h.append('<meta name="robots" content="noindex">')
-    else:
+    if canonical:
         h.append(f'<link rel="canonical" href="{canonical}">')
     font = (BASE_PATH if absolute else prefix) + "fonts/fredoka-600-latin.woff2"
     h.append(f'<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin>'
@@ -425,9 +484,14 @@ def render(p, by_out):
             parts.append(f'<p class="meta">Last reviewed {nice_date(p.get("modified", p["published"]))} &middot; Free, no sign up</p>')
         if p.get("lead"):
             parts.append(f'<p class="lead">{p["lead"]}</p>')
+        note = figures_note(p)
+        if note and "{{FIGURES_NOTE}}" not in body:
+            parts.append(note)
         akey = AI_PAGES.get(out)
         if akey and not noindex and 'class="photo"' not in body and "{{POSTS}}" not in body:
             parts.append(ai_figure(akey, prefix))
+    if "{{FIGURES_NOTE}}" in body:
+        body = body.replace("{{FIGURES_NOTE}}", figures_note(p))
     if "{{POSTS}}" in body:
         posts = sorted([q for q in by_out.values() if q.get("kind") == "post"], key=lambda q: q["published"], reverse=True)
         li = "".join(f'<li class="card">' + (f'<a class="thumb" href="{q["out"][5:]}" tabindex="-1" aria-hidden="true">{ai_img(AI_PAGES[q["out"]], prefix)}</a>' if q["out"] in AI_PAGES else "") + f'<div><h2><a href="{q["out"][5:]}">{esc(q["h1"])}</a></h2><p class="meta">{nice_date(q["published"])}</p><p>{esc(q["description"])}</p></div></li>' for q in posts)
@@ -456,6 +520,39 @@ def render(p, by_out):
     parts.append('</main>' if noads else '<!-- AD SLOT: in-content (reserved, no ad code) --><div class="ad-slot" data-slot="content-bottom" hidden></div></main>')
     parts.append(footer(prefix))
     return "".join(parts)
+
+def write_redirects():
+    lines = [
+        "# Generated by _build.py. Do not edit by hand.",
+        "# A hash starts a comment in this file, so destinations have no fragment.",
+    ]
+    outs = []
+    for r in REDIRECTS:
+        if "#" in r["dest"]:
+            raise SystemExit("redirect dest must not contain a hash: " + r["dest"])
+        lines.append(f"{r['src']} {r['dest']} 301")
+        out = r["src"].lstrip("/")
+        outs.append(out)
+        canonical = SITE_URL + r["dest"].lstrip("/")
+        p = {"out": out, "title": r["h1"] + " | " + SITE_NAME, "description": r["blurb"], "h1": r["h1"]}
+        depth = out.count("/")
+        prefix = "../" * depth
+        rel = prefix + r["link"].lstrip("/")
+        htmltext = (head(p, canonical, prefix, noindex=True)
+                    + f'<meta http-equiv="refresh" content="0; url={esc(rel)}">'
+                    + "</head><body>" + header("", prefix) + "<main>"
+                    + f"<h1>{esc(r['h1'])}</h1>"
+                    + f'<p class="meta">By the {SITE_NAME} editorial team</p>'
+                    + f"<p>{esc(r['blurb'])}</p>"
+                    + f'<p><a href="{esc(rel)}">Continue to the updated page</a></p>'
+                    + "</main>" + footer(prefix))
+        dest_path = os.path.join(ROOT, out)
+        parent = os.path.dirname(dest_path)
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        open(dest_path, "w", encoding="utf-8").write(htmltext)
+    open(os.path.join(ROOT, "_redirects"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    return outs
 
 def notfound():
     p = {"out": "404.html", "title": "Page Not Found | TuskWise", "description": "This page wandered off with the herd."}
@@ -509,7 +606,7 @@ def main():
         return s
     lt = [f"# {SITE_NAME}", "",
           f"> {SITE_NAME} is a free, original educational website about elephants: the African savanna elephant, the African forest elephant and the Asian elephant. It covers how to tell the species apart, anatomy, family life and behavior, intelligence and memory research, habitats and diet, conservation status and population estimates, and how to see elephants ethically in the wild. Every page cites reputable sources such as the IUCN, WWF, accredited zoos and peer reviewed studies.",
-          "", "The content is general education. Population figures are the latest published estimates and are dated on each page.", ""]
+          "", "The content is general education. Population figures are the latest published estimates. Each figure names its report year, and pages that state a population or a Red List category also show the date those figures were checked.", ""]
     for g, title in (("tools", "Tools"), ("guides", "Guides"), ("classroom", "Classroom"), ("blog", "Blog"), ("optional", "Optional")):
         if groups[g]:
             lt.append(f"## {title}")
@@ -523,9 +620,10 @@ def main():
         if os.path.exists(cname): os.remove(cname)
     else:
         open(cname, "w").write(host + "\n")
+    redirect_outs = write_redirects()
     # dash check on generated user facing text
     bad = []
-    for f in [p["out"] for p in pages] + ["404.html", "llms.txt"]:
+    for f in [p["out"] for p in pages] + redirect_outs + ["404.html", "llms.txt"]:
         t = open(os.path.join(ROOT, f), encoding="utf-8").read()
         if "\u2014" in t or "\u2013" in t:
             bad.append(f)
@@ -553,6 +651,27 @@ footer{background:#fff;color:#000;border-radius:0}
 }
 """
     open(css_path, "w", encoding="utf-8").write(base + printcss)
+    missing = [out for out in REQUIRE_FIGURES if not by_out.get(out, {}).get("figures_checked")]
+    if missing:
+        raise SystemExit("figures_checked missing on: " + ", ".join(missing))
+    # Lock the review clock: a check dated 19 Nov 2026 is due 19 May 2027, and a 2020 check is already stale.
+    sample = figures_note({"figures_checked": "2026-11-19"}, today=datetime.date(2026, 12, 6))
+    if "19 November 2026" not in sample or "19 May 2027" not in sample or "Past review date" in sample:
+        raise SystemExit("figures note schedule failed: " + sample)
+    stale = figures_note({"figures_checked": "2020-01-01"}, today=datetime.date(2026, 12, 6))
+    if "Past review date" not in stale:
+        raise SystemExit("stale figures label failed")
+    review_lines = ["Population and status review", "Interval: six calendar months.",
+                    "A new live Red List lookup was not done for this build. figures_checked stays at the last recorded check.",
+                    "Update figures_checked only after the cited Red List entries and status reports are opened again.", ""]
+    for out in REQUIRE_FIGURES:
+        checked = by_out[out]["figures_checked"]
+        due = add_months(datetime.date.fromisoformat(checked), FIGURES_REVIEW_MONTHS)
+        state = "past review date" if datetime.date.today() > due else "current"
+        review_lines.append(f"{out}: checked {checked}, due {due.isoformat()}, {state}")
+    archive = os.path.join(ROOT, "_archive")
+    os.makedirs(archive, exist_ok=True)
+    open(os.path.join(archive, "status-review.txt"), "w", encoding="utf-8").write("\n".join(review_lines) + "\n")
     if bad:
         raise SystemExit("em/en dash found in: " + ", ".join(bad))
     # JSON-LD parse check

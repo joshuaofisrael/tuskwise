@@ -25,3 +25,5 @@ Operated by Joshua Israel Ventures LLC.
 - `CF_BEACON_TOKEN`: Cloudflare Web Analytics token. Empty = no beacon.
 - `INDEXNOW_KEY`: key file `<key>.txt` is written at the site root on every build.
 - `_og.py`: regenerates `og-image.png` and `logo.png` (run from the repo root).
+- `figures_checked` on a page (ISO date) prints the date population and Red List figures were checked and the next due date, six months later. Update that date only after the cited sources are opened again.
+- `REDIRECTS` in `_build.py` writes `_redirects` (Cloudflare Pages 301s) and a short noindex HTML fallback. Retired pages are copied to `_archive/` first. Do not delete those copies.

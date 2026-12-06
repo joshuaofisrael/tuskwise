@@ -7,4 +7,5 @@ exclude:
   - README.md
   - indexnow.sh
   - _og.py
+  - _archive
   - outreach
