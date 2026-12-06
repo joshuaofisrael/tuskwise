@@ -220,3 +220,10 @@ impressions; update the population post when the IUCN savanna elephant status re
 - Refresh: do-elephants-really-never-forget.html. McComb 2011 and Foley 2008 reread from the open texts on 20 Nov 2026; the drought section now matches Foley (clan lines, 1958 to 1961, authors say they cannot prove memory). Mid-article and end next-reads with thumbnails, plus a check-another box.
 - Quality pass on the two thinnest fact pages: why-is-elephant-skin-so-wrinkly.html (two wrinkle sizes, Martins 2018 full text and Lillywhite and Stein 1987 abstract, Asian comparison) and how-many-toes-and-toenails-do-elephants-have.html (nail table, source disagreement, date checked). Both gained mid next-reads, in-text links and a check-another box. Anatomy skin and feet sections link to them.
 - Legal-hold check by hand: no named suspect, no allegation, no sanctuary ranking, no veterinary instructions. No hold.
+
+## 2026-12-06: Dated status figures and one merged duplicate
+- Population and Red List claims on the home page, species pages, comparison, conservation, the population article, the riding article and the species fact sheet now show the report year next to the figure and a visible checked on date. The check date is 19 November 2026, the last date already recorded on the population article. The build adds six months and prints the next due date. If that date passes, the page shows a past review label and stays indexable. No new Red List lookup was done on 6 December 2026.
+- Merged /blog/why-do-elephants-have-tusks.html into the anatomy tusk section. The post repeated that section. Full source and the previous built page are in _archive/. Cloudflare _redirects sends a 301 to /anatomy.html. A noindex HTML fallback remains at the old URL.
+- Merged the thin /editorial-policy.html into /disclosure.html the same way. The disclosure page is the editorial policy. The previous file is in _archive/.
+- Other question posts were kept. They add studies or field sources the FAQ and parent guides do not carry.
+- AdSense tags, ads.txt, the GA4 consent tag and the Cloudflare beacon were left as they were. No RSS file exists in this repo.

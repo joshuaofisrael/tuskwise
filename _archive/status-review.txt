@@ -1,0 +1,14 @@
+Population and status review
+Interval: six calendar months.
+A new live Red List lookup was not done for this build. figures_checked stays at the last recorded check.
+Update figures_checked only after the cited Red List entries and status reports are opened again.
+
+index.html: checked 2026-11-19, due 2027-05-19, current
+conservation.html: checked 2026-11-19, due 2027-05-19, current
+african-forest-elephant.html: checked 2026-11-19, due 2027-05-19, current
+african-savanna-elephant.html: checked 2026-11-19, due 2027-05-19, current
+african-vs-asian-elephant.html: checked 2026-11-19, due 2027-05-19, current
+asian-elephant.html: checked 2026-11-19, due 2027-05-19, current
+blog/how-many-elephants-are-left.html: checked 2026-11-19, due 2027-05-19, current
+blog/is-it-ethical-to-ride-elephants.html: checked 2026-11-19, due 2027-05-19, current
+teachers/elephant-species-fact-sheet.html: checked 2026-11-19, due 2027-05-19, current
