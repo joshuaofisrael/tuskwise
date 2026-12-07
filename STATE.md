@@ -1,3 +1,7 @@
+# TuskWise current state (updated 7 Dec 2026, contact and games indexing)
+
+- 7 Dec 2026: /contact, /games/, and the three game pages are indexable, with self canonicals, and they are in the sitemap. /thanks and /404 stay noindex and out of the sitemap. The contact page title, description, lead, and footer use the TuskWise name only. The form still works. Other pages still show the footer email. See seo-log.md.
+
 # TuskWise current state (updated 20 Nov 2026, compliance pass)
 
 - 20 Nov 2026: no new article. Homepage photo captions link to /image-policy/. Disclosure page is the editorial and sourcing policy. Contact and the game pages are noindex. Memory article refreshed; skin-wrinkle and toenail pages filled out. AdSense head tag, ads.txt, GA4 and the Cloudflare beacon are still on every page. See seo-log.md.
