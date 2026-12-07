@@ -237,10 +237,13 @@ def url_for(out):
         return SITE_URL + out[:-len("index.html")]
     return SITE_URL + out
 
-def org(include_logo=True):
-    o = {"@type": "Organization", "@id": SITE_URL + "#organization", "name": SITE_NAME, "url": SITE_URL,
-         "parentOrganization": {"@type": "Organization", "name": LEGAL},
-         "email": FORM_EMAIL, "brand": {"@type": "Brand", "name": SITE_NAME}}
+def org(include_logo=True, include_legal=True):
+    o = {"@type": "Organization", "@id": SITE_URL + "#organization", "name": SITE_NAME, "url": SITE_URL}
+    # Contact and the game pages pass include_legal=False so they name TuskWise only.
+    if include_legal:
+        o["parentOrganization"] = {"@type": "Organization", "name": LEGAL}
+        o["email"] = FORM_EMAIL
+    o["brand"] = {"@type": "Brand", "name": SITE_NAME}
     if include_logo:
         o["logo"] = SITE_URL + "logo.png"
     return o
@@ -298,16 +301,21 @@ def header(active, prefix, absolute=False):
             '<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle(\'open\')">&#9776;</button>'
             f'<nav aria-label="Main">{"".join(links)}</nav></header>')
 
-def footer(prefix, absolute=False):
+def footer(prefix, absolute=False, brand_only=False):
     base = BASE_PATH if absolute else prefix
     beacon = ""
     if CF_BEACON_TOKEN:
         beacon = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                   "data-cf-beacon='{\"token\": \"" + CF_BEACON_TOKEN + "\"}'></script>")
-    return (f'<footer>{PRINTS}<section class="contact-us" id="contact-us"><h2>Contact us</h2><p>Questions, corrections or ideas? Email '
-            f'<a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a> or use our <a href="{base}contact.html">contact form</a>.</p></section>'
+    if brand_only:
+        contact_blurb = "<p>Questions, corrections, or ideas? Use the form on this page.</p>"
+    else:
+        contact_blurb = (f'<p>Questions, corrections or ideas? Email '
+                         f'<a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a> or use our <a href="{base}contact.html">contact form</a>.</p>')
+    return (f'<footer>{PRINTS}<section class="contact-us" id="contact-us"><h2>Contact us</h2>{contact_blurb}</section>'
             f'<p class="flinks"><a href="{base}terms.html">Terms</a> &middot; <a href="{base}privacy.html">Privacy</a> &middot; '
             f'<a href="{base}disclaimer.html">Disclaimer</a> &middot; <a href="{base}disclosure.html">Editorial &amp; sourcing policy</a> &middot; '
+            f'<a href="{base}editorial-policy.html">Editorial policy</a> &middot; '
             f'<a href="{base}image-policy/">Image policy</a> &middot; '
             f'<a href="{base}contact.html">Contact</a> &middot; <a href="{base}about.html">About</a> &middot; '
             f'<a href="{base}teachers/index.html">For Teachers</a> &middot; <a href="{base}games/index.html">Games</a> &middot; <a href="{base}credits/index.html">Photo credits</a> &middot; <a href="{base}blog/index.html">Blog</a> &middot; <a href="#" data-consent-open>Cookie settings</a></p>'
@@ -361,7 +369,7 @@ def render(p, by_out):
                     "educationalFramework": "NGSS", "targetName": c} for c in p["lr_align"]]
             parts.append(ld(lr))
         elif kind == "game":
-            pub = org()
+            pub = org(include_legal=False)
             parts.append(ld({"@context": "https://schema.org", "@graph": [
                 {"@type": "WebPage", "@id": canonical + "#page", "url": canonical, "name": p["h1"] + " | " + SITE_NAME,
                  "description": p["description"], "inLanguage": "en",
@@ -373,20 +381,20 @@ def render(p, by_out):
                  "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer",
                  "isAccessibleForFree": True, "inLanguage": "en",
                  "teaches": p.get("teaches", p["description"]),
-                 "author": org(False), "publisher": pub, "copyrightHolder": org(False), "copyrightYear": 2026}]}))
+                 "author": org(False, include_legal=False), "publisher": pub, "copyrightHolder": org(False, include_legal=False), "copyrightYear": 2026}]}))
         elif kind == "games-hub":
             items = [{"@type": "ListItem", "position": i + 1, "url": it["url"], "name": it["name"]}
                      for i, it in enumerate(p.get("game_list", []))]
             parts.append(ld({"@context": "https://schema.org", "@type": "CollectionPage",
                              "@id": canonical + "#page", "url": canonical, "name": p["h1"],
                              "description": p["description"], "inLanguage": "en",
-                             "publisher": org(),
+                             "publisher": org(include_legal=False),
                              "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL},
                              "mainEntity": {"@type": "ItemList", "itemListElement": items}}))
         else:
             parts.append(ld({"@context": "https://schema.org", "@type": p.get("schema", "WebPage"), "name": p["h1"],
                              "description": p["description"], "url": canonical, "isPartOf": {"@type": "WebSite", "@id": SITE_URL + "#website", "name": SITE_NAME, "url": SITE_URL},
-                             "publisher": org()}))
+                             "publisher": org(include_legal=out != "contact.html")}))
         crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL}]
         par = out.split("/")[0] + "/index.html"
         if "/" in out and out != par and par in by_out:
@@ -454,7 +462,7 @@ def render(p, by_out):
     if kind == "learning":
         parts.append(f'<p class="meta">Free for classroom use. Printed from {SITE_URL}{"" if out == "index.html" else out.replace("index.html", "")} &middot; {SITE_NAME}.</p>')
     parts.append('</main>' if noads else '<!-- AD SLOT: in-content (reserved, no ad code) --><div class="ad-slot" data-slot="content-bottom" hidden></div></main>')
-    parts.append(footer(prefix))
+    parts.append(footer(prefix, brand_only=(out == "contact.html")))
     return "".join(parts)
 
 def notfound():

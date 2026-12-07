@@ -220,3 +220,9 @@ impressions; update the population post when the IUCN savanna elephant status re
 - Refresh: do-elephants-really-never-forget.html. McComb 2011 and Foley 2008 reread from the open texts on 20 Nov 2026; the drought section now matches Foley (clan lines, 1958 to 1961, authors say they cannot prove memory). Mid-article and end next-reads with thumbnails, plus a check-another box.
 - Quality pass on the two thinnest fact pages: why-is-elephant-skin-so-wrinkly.html (two wrinkle sizes, Martins 2018 full text and Lillywhite and Stein 1987 abstract, Asian comparison) and how-many-toes-and-toenails-do-elephants-have.html (nail table, source disagreement, date checked). Both gained mid next-reads, in-text links and a check-another box. Anatomy skin and feet sections link to them.
 - Legal-hold check by hand: no named suspect, no allegation, no sanctuary ranking, no veterinary instructions. No hold.
+
+## 2026-12-07: Index contact and the elephant games
+- Removed noindex from /contact, /games/, /games/matriarchs-footsteps/, /games/savanna-or-forest/, and /games/waterhole-catch/. Each has a self canonical and is in the sitemap. /thanks and /404 stay noindex and out of the sitemap.
+- Contact title, description, lead, and the footer on that page use the TuskWise name only. The form still posts through the existing FormSubmit action. Shop, credits, .html, and www redirects were left as they are. Search Console validation was not requested. Nothing was deployed.
+- Open pull request 20 still marks contact and the games noindex. This change does not include that pull request.
+- Other pages were not regenerated. A full build still drops some image policy links that were added in the built HTML after the last builder update. The footer builder now includes the editorial policy link those pages already show.
