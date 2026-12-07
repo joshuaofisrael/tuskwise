@@ -27,6 +27,10 @@ The content is general education. Population figures are the latest published es
 - [Elephant habitats, range and diet](https://tuskwise.com/habitats.html): habitats and range of each species, daily food and water needs, home ranges, mineral licks and range loss
   - Sections: [Savanna elephant habitat](https://tuskwise.com/habitats.html#savanna), [Forest elephant habitat](https://tuskwise.com/habitats.html#forest), [Asian elephant habitat](https://tuskwise.com/habitats.html#asian), [Diet](https://tuskwise.com/habitats.html#diet), [Water](https://tuskwise.com/habitats.html#water), [Shrinking range](https://tuskwise.com/habitats.html#range-loss)
 - [Elephant intelligence and memory](https://tuskwise.com/intelligence.html): evidence on elephant cognition: mirror self recognition, cooperation, tool use, name like calls, voice discrimination, memory and its limits
+- [How elephant families work](https://tuskwise.com/guides/how-elephant-families-work.html): matriarchs, calves, males leaving the herd, musth, and how elephant families stay in touch
+- [How to read population numbers](https://tuskwise.com/guides/how-to-read-elephant-population-numbers.html): how to compare elephant counts without adding different surveys into one false total
+- [See elephants without harming them](https://tuskwise.com/guides/how-to-see-elephants-without-harming-them.html): how to plan wild elephant viewing and judge captive venues without rides, baths or shows
+- [Elephant guides](https://tuskwise.com/guides/): long guides on elephant family life, population figures and ethical viewing
 
 ## Classroom
 - [Elephant adaptations worksheet](https://tuskwise.com/teachers/elephant-adaptations-worksheet.html): printable adaptations worksheet matching elephant structures to their functions, with a writing prompt and answer key
@@ -80,11 +84,13 @@ The content is general education. Population figures are the latest published es
 
 ## Optional
 - [About TuskWise](https://tuskwise.com/about.html): who runs the site and how content is researched, sourced and corrected
-- [Contact TuskWise](https://tuskwise.com/contact.html): contact form and email address
+- [Contact TuskWise](https://tuskwise.com/contact.html): contact form for corrections, sources and guide ideas
 - [Disclaimer](https://tuskwise.com/disclaimer.html): accuracy, no professional relationship, ethical travel guidance and advertising disclosure
 - [Editorial and sourcing](https://tuskwise.com/disclosure.html): editorial standards, sourcing rules, labelled AI-generated images, and advertising kept separate from the writing
-- [Privacy policy](https://tuskwise.com/privacy.html): data controller, contact form, hosting, analytics, and Google AdSense advertising cookies with an opt-out
+- [Editorial policy](https://tuskwise.com/editorial-policy.html): who writes TuskWise, how facts, news, corrections, images and advertising are handled
+- [Privacy policy](https://tuskwise.com/privacy.html): data controller, contact form, hosting, analytics, and advertising cookies with an opt out
 - [Terms of Use](https://tuskwise.com/terms.html): terms of use: who you contract with, no professional advice, liability and governing law
+- [Thanks](https://tuskwise.com/thanks.html): confirmation after the contact form is submitted
 - [TuskWise blog](https://tuskwise.com/blog/): index of answer first articles
 - [Photo credits](https://tuskwise.com/credits/): author, source page and licence for every photograph on TuskWise
 - [Image policy](https://tuskwise.com/image-policy/): how TuskWise labels AI-generated images and credits real, licensed photographs, and where each photo caption's Source and Image policy links lead
