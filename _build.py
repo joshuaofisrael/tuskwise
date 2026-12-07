@@ -23,7 +23,7 @@ function wipe(){document.cookie.split(';').forEach(function(c){var n=c.split('='
 function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}
 function set(v){try{localStorage.setItem(K,v);}catch(e){}close();if(v==='granted')load();else{gtag('consent','update',{analytics_storage:'denied'});wipe();window['ga-disable-'+G]=true;}}
 function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');
-d.innerHTML='<p>We use Google Analytics cookies to count visits, only if you agree. <a href="/privacy.html#ga4">Privacy policy</a></p><button type="button" class="acc">Accept</button> <button type="button" class="rej">Decline</button>';
+d.innerHTML='<p>We use cookies only if you agree. Google Analytics cookies count visits. If ads are shown, advertising cookies may be used too. <a href="/privacy.html#cookies">Privacy policy</a></p><button type="button" class="acc">Accept</button> <button type="button" class="rej">Decline</button>';
 d.querySelector('.acc').onclick=function(){set('granted');};d.querySelector('.rej').onclick=function(){set('denied');};document.body.appendChild(d);}
 var v=null;try{v=localStorage.getItem(K);}catch(e){}
 if(v==='granted')load();else if(v!=='denied')show();
@@ -58,7 +58,9 @@ NAV = [
     ("glossary", "Glossary", "glossary.html"),
     ("teachers", "For Teachers", "teachers/index.html"),
     ("games", "Games", "games/index.html"),
+    ("guides", "Guides", "guides/index.html"),
     ("blog", "Blog", "blog/index.html"),
+    ("editorial", "Editorial policy", "editorial-policy.html"),
 ]
 
 LOGO = ('<svg role="img" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><title>TuskWise logo</title>'
@@ -173,7 +175,8 @@ def related_block(related_ids, by_out, prefix, limit=4, heading="Keep reading"):
             continue
         href = prefix + r
         thumb = related_thumb(r, href, prefix)
-        items.append(f'<li>{thumb}<div><a href="{href}">{esc(t.get("short", t["h1"]))}</a></div></li>')
+        policy = f' <a class="image-policy-link" href="{prefix}image-policy/">Image policy</a>' if thumb else ""
+        items.append(f'<li>{thumb}{policy}<div><a href="{href}">{esc(t.get("short", t["h1"]))}</a></div></li>')
     if not items:
         return ""
     return (f'<aside class="related related-thumbs" aria-label="Related reading">'
@@ -207,11 +210,14 @@ def collect():
         if slug != "index.html":
             p.setdefault("kind", "post")
         pages.append(p)
-    for sub in ("teachers", "research", "credits", "image-policy"):
+    for sub in ("teachers", "research", "credits", "image-policy", "guides"):
         for f in sorted(glob.glob(os.path.join(ROOT, "_src", sub, "*.html"))):
             p = load(f); slug = os.path.basename(f)
             p["out"] = sub + "/" + slug
-            p.setdefault("nav", "teachers")
+            if sub == "guides":
+                p.setdefault("nav", "guides")
+            else:
+                p.setdefault("nav", "teachers")
             pages.append(p)
     # Games hub + per-game folders (games/index.html and games/<slug>/index.html)
     games_src = os.path.join(ROOT, "_src", "games")
@@ -307,7 +313,8 @@ def footer(prefix, absolute=False):
     return (f'<footer>{PRINTS}<section class="contact-us" id="contact-us"><h2>Contact us</h2><p>Questions, corrections or ideas? Email '
             f'<a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a> or use our <a href="{base}contact.html">contact form</a>.</p></section>'
             f'<p class="flinks"><a href="{base}terms.html">Terms</a> &middot; <a href="{base}privacy.html">Privacy</a> &middot; '
-            f'<a href="{base}disclaimer.html">Disclaimer</a> &middot; <a href="{base}disclosure.html">Editorial &amp; sourcing policy</a> &middot; '
+            f'<a href="{base}disclaimer.html">Disclaimer</a> &middot; <a href="{base}editorial-policy.html">Editorial policy</a> &middot; '
+            f'<a href="{base}disclosure.html">Sourcing and ads</a> &middot; '
             f'<a href="{base}image-policy/">Image policy</a> &middot; '
             f'<a href="{base}contact.html">Contact</a> &middot; <a href="{base}about.html">About</a> &middot; '
             f'<a href="{base}teachers/index.html">For Teachers</a> &middot; <a href="{base}games/index.html">Games</a> &middot; <a href="{base}credits/index.html">Photo credits</a> &middot; <a href="{base}blog/index.html">Blog</a> &middot; <a href="#" data-consent-open>Cookie settings</a></p>'
@@ -469,7 +476,7 @@ def main():
     pages = collect()
     by_out = {p["out"]: p for p in pages}
     os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
-    for sub in ("teachers", "research", "credits", "games", "image-policy"):
+    for sub in ("teachers", "research", "credits", "games", "image-policy", "guides"):
         os.makedirs(os.path.join(ROOT, sub), exist_ok=True)
     for p in pages:
         d = os.path.dirname(os.path.join(ROOT, p["out"]))

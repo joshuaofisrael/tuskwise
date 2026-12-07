@@ -73,6 +73,7 @@ footer p{margin:.4rem 0}
 .related-thumbs .thumb{display:block}
 .related-thumbs .thumb img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
 .related-thumbs li > div{padding:.65rem .8rem .8rem}
+.related-thumbs .image-policy-link{display:block;font-size:.78rem;font-weight:600;padding:.35rem .8rem 0;font-family:var(--hf)}
 .related-thumbs li a{text-decoration:none;color:var(--head);font-weight:600;font-family:var(--hf)}
 .related-thumbs li a:hover{color:var(--rasp)}
 @media(max-width:760px){
