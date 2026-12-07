@@ -13,20 +13,34 @@ SITE_NAME = "TuskWise"
 LEGAL = "Joshua Israel Ventures LLC"
 GSC_TOKEN = "GJNmCtO-ITTkZ7nIhzAec9qveqPvQ24hSrZxLGKwuvc"          # Google Search Console verification token (meta tag); Joshua generates it in GSC
 GA_ID = "G-0NVFYH6S61"
-# Consent Mode v2: everything denied by default; gtag.js is injected only after the visitor accepts.
+# Consent Mode v2, advanced. gtag.js loads on every page. The region default is first:
+# EEA (30 member states) plus GB, CH, IS, LI and NO deny analytics_storage until Accept.
+# Everywhere else analytics_storage is granted. Ads storage stays denied.
+# A stored Reject (localStorage mtm-analytics-consent=denied) is applied before config and wins.
+EEA_AND_CONSENT_REGIONS = [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
+    "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    "IS", "LI", "NO", "GB", "CH",
+]
+_region_js = "[" + ",".join("'" + c + "'" for c in EEA_AND_CONSENT_REGIONS) + "]"
 GA_HEAD = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-           "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
-           "</script>")
-CONSENT_JS = r"""<script>(function(){var K='mtm-analytics-consent',G='""" + GA_ID + r"""',loaded=false;
-function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;document.head.appendChild(s);gtag('js',new Date());gtag('config',G,{anonymize_ip:true});}
+           "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:"
+           + _region_js + ",wait_for_update:500});"
+           "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});"
+           "try{var c=localStorage.getItem('mtm-analytics-consent');"
+           "if(c==='denied')gtag('consent','update',{analytics_storage:'denied'});"
+           "else if(c==='granted')gtag('consent','update',{analytics_storage:'granted'});}catch(e){}"
+           "gtag('js',new Date());gtag('config','" + GA_ID + "',{anonymize_ip:true});</script>"
+           "<script async src=\"https://www.googletagmanager.com/gtag/js?id=" + GA_ID + "\"></script>")
+CONSENT_JS = r"""<script>(function(){var K='mtm-analytics-consent';
 function wipe(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){var d=location.hostname.replace(/^www\./,'');['', ';domain=.'+d, ';domain='+d].forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});}});}
 function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}
-function set(v){try{localStorage.setItem(K,v);}catch(e){}close();if(v==='granted')load();else{gtag('consent','update',{analytics_storage:'denied'});wipe();window['ga-disable-'+G]=true;}}
+function set(v){try{localStorage.setItem(K,v);}catch(e){}close();if(v==='granted')gtag('consent','update',{analytics_storage:'granted'});else{gtag('consent','update',{analytics_storage:'denied'});wipe();}}
 function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie consent');
 d.innerHTML='<p>We use Google Analytics cookies to count visits, only if you agree. <a href="/privacy.html#ga4">Privacy policy</a></p><button type="button" class="acc">Accept</button> <button type="button" class="rej">Decline</button>';
 d.querySelector('.acc').onclick=function(){set('granted');};d.querySelector('.rej').onclick=function(){set('denied');};document.body.appendChild(d);}
 var v=null;try{v=localStorage.getItem(K);}catch(e){}
-if(v==='granted')load();else if(v!=='denied')show();
+if(v!=='granted'&&v!=='denied')show();
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});})();</script>"""
 CONSENT_CSS = ("<style>#mtm-consent{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:34rem;margin:auto;background:#1a1464;color:#fff;"
                "padding:1rem;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3);z-index:999;font-size:.95rem}"
