@@ -128,6 +128,8 @@ AI_PAGES = {
  "blog/how-smart-are-elephants.html": "brain-portrait",
  "blog/can-elephants-jump.html": "running",
  "blog/do-elephants-have-the-best-sense-of-smell.html": "portrait-eye",
+ "blog/how-tall-is-an-elephant.html": "herd-walking",
+ "blog/do-elephants-have-hair.html": "old-elephant",
 }
 AI_NOTE = "AI-generated illustrative image, not a photograph of a real event."
 
@@ -308,6 +310,7 @@ def footer(prefix, absolute=False):
             f'<a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a> or use our <a href="{base}contact.html">contact form</a>.</p></section>'
             f'<p class="flinks"><a href="{base}terms.html">Terms</a> &middot; <a href="{base}privacy.html">Privacy</a> &middot; '
             f'<a href="{base}disclaimer.html">Disclaimer</a> &middot; <a href="{base}disclosure.html">Editorial &amp; sourcing policy</a> &middot; '
+            f'<a href="{base}editorial-policy.html">Editorial policy</a> &middot; '
             f'<a href="{base}image-policy/">Image policy</a> &middot; '
             f'<a href="{base}contact.html">Contact</a> &middot; <a href="{base}about.html">About</a> &middot; '
             f'<a href="{base}teachers/index.html">For Teachers</a> &middot; <a href="{base}games/index.html">Games</a> &middot; <a href="{base}credits/index.html">Photo credits</a> &middot; <a href="{base}blog/index.html">Blog</a> &middot; <a href="#" data-consent-open>Cookie settings</a></p>'
