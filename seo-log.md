@@ -220,3 +220,12 @@ impressions; update the population post when the IUCN savanna elephant status re
 - Refresh: do-elephants-really-never-forget.html. McComb 2011 and Foley 2008 reread from the open texts on 20 Nov 2026; the drought section now matches Foley (clan lines, 1958 to 1961, authors say they cannot prove memory). Mid-article and end next-reads with thumbnails, plus a check-another box.
 - Quality pass on the two thinnest fact pages: why-is-elephant-skin-so-wrinkly.html (two wrinkle sizes, Martins 2018 full text and Lillywhite and Stein 1987 abstract, Asian comparison) and how-many-toes-and-toenails-do-elephants-have.html (nail table, source disagreement, date checked). Both gained mid next-reads, in-text links and a check-another box. Anatomy skin and feet sections link to them.
 - Legal-hold check by hand: no named suspect, no allegation, no sanctuary ranking, no veterinary instructions. No hold.
+
+## 2026-12-29: Quality pass
+- Rebuilt from `_src` so captions no longer end with a stray quote, and so the hand-edited editorial-policy page is generated with the same header, main and footer as the rest of the site.
+- Editorial policy is now a real review and corrections page. Disclosure no longer claims there is no second policy page. Contact is indexed again and asks for a page URL and source on corrections.
+- Rechecked IUCN Red List entries on 29 December 2026. Savanna elephant status report still unpublished; CITES SC81 (November 2026) still listed publication as anticipated by the end of 2026.
+- Updated Oregon Zoo Tula-Tu post from the zoo's 16 November 2026 recovery note. Updated Kavantissa post with November court reporting, noting that News 1st/LK Post and Daily News do not yet agree on whether the post-mortem was final.
+- New evergreen pages: how tall is an elephant (Larramendi 2016, SDZWA, Mumby 2015) and do elephants have hair (Myhrvold, Stone and Bou-Zeid 2012; SDZWA). Linked from anatomy, FAQ, species pages, homepage and the weight article.
+- Anatomy worksheet gained three sourced questions. Research list now includes Larramendi 2016 and Myhrvold 2012.
+- GA4, Cloudflare beacon and empty ads.txt left in place. AdSense script not re-added.
