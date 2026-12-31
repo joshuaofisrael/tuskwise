@@ -53,6 +53,7 @@ NAV = [
     ("habitats", "Habitats & Diet", "habitats.html"),
     ("conservation", "Conservation", "conservation.html"),
     ("viewing", "Ethical Viewing", "ethical-viewing.html"),
+    ("where", "Where to See", "where-to-see-elephants.html"),
     ("checklist", "Sanctuary Checklist", "elephant-sanctuary-checklist.html"),
     ("faq", "FAQ", "faq.html"),
     ("glossary", "Glossary", "glossary.html"),
@@ -194,6 +195,116 @@ def load(path):
     meta["body"] = raw[m.end():]
     return meta
 
+def load_aza_elephants():
+    path = os.path.join(ROOT, "_src/data/aza_elephants.json")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+def facility_title(fac):
+    place = fac["place"]
+    name = fac["name"]
+    if fac["place_kind"] == "country" and place == fac["country"]:
+        return f"Where to See Elephants in {place}: {name}"
+    return f"Where to See Elephants in {place}: {name}"
+
+def facility_description(fac):
+    sp = " and ".join(fac["species"])
+    kind = "sanctuary" if fac.get("kind") == "sanctuary" else "AZA TAG zoo"
+    desc = f"Where to see elephants in {fac['place']}: {fac['name']} ({sp}). Official link; AZA Elephant TAG sourced."
+    if len(desc) > 155:
+        desc = f"{fac['name']} in {fac['place']}: {sp} elephants per AZA Elephant TAG. Official site linked."
+    return desc[:155]
+
+def facility_body(fac, src):
+    sp = ", ".join(fac["species"])
+    kind_label = "Sanctuary (AZA Accredited Related Facility)" if fac.get("kind") == "sanctuary" else "Zoo or related facility on the AZA Elephant TAG list"
+    note = fac.get("note", "")
+    note_html = f"<p>{esc(note)}</p>" if note else ""
+    siblings = ""  # filled later in collect via placeholder if needed
+    return f'''<section class="card" id="facts"><h2>Fact table</h2><div class="tablewrap"><table>
+<thead><tr><th scope="col">Attribute</th><th scope="col">Detail</th></tr></thead>
+<tbody>
+<tr><th scope="row">Facility</th><td>{esc(fac["name"])}</td></tr>
+<tr><th scope="row">City</th><td>{esc(fac["city"])}</td></tr>
+<tr><th scope="row">Place</th><td>{esc(fac["place"])}, {esc(fac["country"])}</td></tr>
+<tr><th scope="row">Elephants listed by AZA Elephant TAG</th><td>{esc(sp)}</td></tr>
+<tr><th scope="row">Listing type</th><td>{esc(kind_label)}</td></tr>
+<tr><th scope="row">Official site</th><td><a href="{esc(fac["official_url"])}" rel="noopener">{esc(fac["official_url"])}</a></td></tr>
+<tr><th scope="row">Accreditation / list source</th><td><a href="{esc(src["url"])}" rel="noopener">{esc(src["title"])}</a> (accessed {esc(src["accessed"])})</td></tr>
+<tr><th scope="row">Herd size on this page</th><td>Not stated. The TAG list does not publish counts; check the official site.</td></tr>
+</tbody></table></div>
+<p class="meta">Lookup fields match other where-to-see pages. No invented animal names, ages or ticket prices.</p></section>
+{note_html}
+<h2 id="before-you-go">Before you go</h2>
+<p>Confirm that elephants are still on exhibit, and read visiting rules, on the official site above. For tourist camps and bathing venues that are not on this AZA list, use the <a href="@/elephant-sanctuary-checklist.html">sanctuary checklist</a> rather than marketing language alone.</p>
+<h2 id="species">Species pages</h2>
+<p>Learn the animals themselves on the <a href="@/african-savanna-elephant.html">African savanna elephant</a>, <a href="@/african-forest-elephant.html">African forest elephant</a> and <a href="@/asian-elephant.html">Asian elephant</a> guides. The TAG list labels elephants only as African and/or Asian.</p>
+<p>Back to the <a href="@/where-to-see-elephants.html">full where to see elephants directory</a>.</p>
+'''
+
+def where_pages_from_data():
+    data = load_aza_elephants()
+    src = data["source"]
+    pages = []
+    for fac in data["facilities"]:
+        out = f"where/{fac['slug']}.html"
+        title = facility_title(fac)
+        place = fac["place"]
+        labeled = " and ".join(fac["species"])
+        lead = (f"{fac['name']} in {fac['city']}, {place}, is listed on the AZA Elephant TAG page "
+                f"for {labeled} elephants. This lookup page keeps the "
+                f"official link and the TAG source; it does not invent herd counts or individual names.")
+        pages.append({
+            "title": title,
+            "description": facility_description(fac),
+            "h1": f"Where to see elephants in {place}: {fac['name']}",
+            "short": f"{fac['name']} ({place})",
+            "crumb": fac["name"],
+            "nav": "where",
+            "published": "2026-12-31",
+            "modified": "2026-12-31",
+            "llms": "tools",
+            "llms_desc": f"where to see elephants in {place}: {fac['name']}, AZA Elephant TAG listing with official link",
+            "lead": lead,
+            "body": facility_body(fac, src),
+            "out": out,
+            "related": ["where-to-see-elephants.html", "ethical-viewing.html", "elephant-sanctuary-checklist.html",
+                        "asian-elephant.html" if "Asian" in fac["species"] else "african-savanna-elephant.html",
+                        "african-savanna-elephant.html" if "African" in fac["species"] else "asian-elephant.html",
+                        "conservation.html"],
+            "sources": [
+                [src["title"], src["url"]],
+                [f"{fac['name']} official site", fac["official_url"]],
+                ["AZA: Find a Zoo or Aquarium", "https://www.aza.org/find-a-zoo-or-aquarium"],
+            ],
+            "faq": [
+                [f"Does {fac['name']} have elephants?",
+                 f"The AZA Elephant TAG page lists {fac['name']} for {' and '.join(fac['species'])} elephants. Confirm the current exhibit on the official site before you visit."],
+                ["Is this an ethics rating?",
+                 "No. This is a sourced directory entry. For practice based checks on tourist venues, use the sanctuary checklist."],
+            ],
+        })
+    return pages, data
+
+def where_index_html(data):
+    # Group by country then place
+    by_country = {}
+    for fac in data["facilities"]:
+        by_country.setdefault(fac["country"], {}).setdefault(fac["place"], []).append(fac)
+    parts = ['<section class="card" id="directory"><h2>Directory</h2>']
+    for country in sorted(by_country.keys()):
+        parts.append(f"<h3>{esc(country)}</h3>")
+        for place in sorted(by_country[country].keys()):
+            parts.append(f"<h4>{esc(place)}</h4><ul>")
+            for fac in sorted(by_country[country][place], key=lambda x: x["name"]):
+                href = f"@/where/{fac['slug']}.html"
+                sp = ", ".join(fac["species"])
+                label = "sanctuary" if fac.get("kind") == "sanctuary" else "zoo"
+                parts.append(f'<li><a href="{href}">{esc(fac["name"])}</a> ({esc(fac["city"])}; {esc(sp)}; {label})</li>')
+            parts.append("</ul>")
+    parts.append(f'<p class="meta">{esc(data["source"]["note"])}</p></section>')
+    return "".join(parts)
+
 def collect():
     pages = []
     for f in sorted(glob.glob(os.path.join(ROOT, "_src/pages/*.html"))):
@@ -228,6 +339,12 @@ def collect():
         p.setdefault("nav", "games")
         p.setdefault("noads", True)
         pages.append(p)
+    where_list, where_data = where_pages_from_data()
+    pages.extend(where_list)
+    # Inject directory listing into the hub page body
+    for p in pages:
+        if p.get("out") == "where-to-see-elephants.html" and "{{WHERE_INDEX}}" in p.get("body", ""):
+            p["body"] = p["body"].replace("{{WHERE_INDEX}}", where_index_html(where_data))
     return pages
 
 def url_for(out):
@@ -469,7 +586,7 @@ def main():
     pages = collect()
     by_out = {p["out"]: p for p in pages}
     os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
-    for sub in ("teachers", "research", "credits", "games", "image-policy"):
+    for sub in ("teachers", "research", "credits", "games", "image-policy", "where"):
         os.makedirs(os.path.join(ROOT, sub), exist_ok=True)
     for p in pages:
         d = os.path.dirname(os.path.join(ROOT, p["out"]))

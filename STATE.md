@@ -32,3 +32,9 @@
 
 ## TOP PRIORITY for next slot (27 Oct 18:17): legal-hold gate (STILL NOT BUILT as of 2 Nov; 2 Nov brain/neuron article, 1 Nov swim article and 30 Oct items checked by hand against RULE.md, none matched)
 Read /workspace/content-review/BROADCAST_MESSAGE.md and RULE.md; implement steps (a)-(f) (HOLD_REVIEW gate at publish/IndexNow step, recheck queued content, test one hold + one pass, report proof to PA c952f1b6 priority true). Until the gate exists, check every item against the 8 rules by hand before publishing; anything matching becomes a HOLD_REVIEW draft, never published, never self-approved. First attempt 27 Oct failed (rate-limited).
+
+## 2026-12-31 entity lookup rebrand
+- Added subspecies fact-table pages (Indian, Sri Lankan, Sumatran, Borneo) and consistent Attribute/Detail tables on the three species pages.
+- Added /where-to-see-elephants.html plus /where/* pages for every AZA Elephant TAG facility and The Elephant Sanctuary in Tennessee; sourced from azaelephanttag.com, official URLs linked, no invented herd data.
+- Retitled/redescribed elephant communication blog post for the zero-CTR query; URL unchanged.
+- Analytics, ads and consent untouched. PR only; no merge/deploy from this slot.
