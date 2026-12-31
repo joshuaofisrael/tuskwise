@@ -1,0 +1,778 @@
+{
+  "source": {
+    "title": "AZA Elephant TAG/SSP: Elephants in AZA-accredited zoos",
+    "url": "https://www.azaelephanttag.com/elephants.html",
+    "accessed": "2026-12-31",
+    "note": "Facility names, locations, and elephant species (African and/or Asian) are taken from the AZA Elephant TAG page. Herd sizes, individual names, and exhibit hours are not listed here because the TAG page does not publish them."
+  },
+  "sanctuary_note": {
+    "title": "AZA accredited members listing (Elephant Sanctuary in Tennessee)",
+    "url": "https://www.aza.org/find-a-zoo-or-aquarium",
+    "accessed": "2026-12-31"
+  },
+  "facilities": [
+    {
+      "slug": "birmingham-zoo",
+      "name": "Birmingham Zoo",
+      "city": "Birmingham",
+      "place": "Alabama",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.birminghamzoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "montgomery-zoo",
+      "name": "Montgomery Zoo",
+      "city": "Montgomery",
+      "place": "Alabama",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://montgomeryzoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "phoenix-zoo",
+      "name": "Phoenix Zoo",
+      "city": "Phoenix",
+      "place": "Arizona",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.phoenixzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "reid-park-zoo",
+      "name": "Reid Park Zoo",
+      "city": "Tucson",
+      "place": "Arizona",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://reidparkzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "little-rock-zoo",
+      "name": "Little Rock Zoo",
+      "city": "Little Rock",
+      "place": "Arkansas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.littlerockzoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "fresno-chaffee-zoo",
+      "name": "Fresno Chaffee Zoo",
+      "city": "Fresno",
+      "place": "California",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.fresnochaffeezoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "los-angeles-zoo",
+      "name": "Los Angeles Zoo",
+      "city": "Los Angeles",
+      "place": "California",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.lazoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "oakland-zoo",
+      "name": "Oakland Zoo",
+      "city": "Oakland",
+      "place": "California",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.oaklandzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "san-diego-zoo-wildlife-alliance",
+      "name": "San Diego Zoo Wildlife Alliance",
+      "city": "San Diego",
+      "place": "California",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African",
+        "Asian"
+      ],
+      "official_url": "https://zoo.sandiegozoo.org/",
+      "kind": "zoo",
+      "note": "The AZA Elephant TAG lists San Diego Zoo Wildlife Alliance for African and Asian elephants."
+    },
+    {
+      "slug": "cheyenne-mountain-zoo",
+      "name": "Cheyenne Mountain Zoological Park",
+      "city": "Colorado Springs",
+      "place": "Colorado",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.cmzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "denver-zoo",
+      "name": "Denver Zoo",
+      "city": "Denver",
+      "place": "Colorado",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://denverzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "busch-gardens-tampa",
+      "name": "Busch Gardens Tampa",
+      "city": "Tampa",
+      "place": "Florida",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://buschgardens.com/tampa/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "disneys-animal-kingdom",
+      "name": "Disney's Animal Kingdom",
+      "city": "Lake Buena Vista",
+      "place": "Florida",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://disneyworld.disney.go.com/destinations/animal-kingdom/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "jacksonville-zoo",
+      "name": "Jacksonville Zoo and Gardens",
+      "city": "Jacksonville",
+      "place": "Florida",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.jacksonvillezoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "white-oak-conservation",
+      "name": "White Oak Conservation",
+      "city": "Yulee",
+      "place": "Florida",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.whiteoakwildlife.org/",
+      "kind": "zoo",
+      "note": "Listed on the AZA Elephant TAG page for Asian elephants. Confirm visiting rules on the official site before planning a trip."
+    },
+    {
+      "slug": "zoo-miami",
+      "name": "Zoo Miami",
+      "city": "Miami",
+      "place": "Florida",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African",
+        "Asian"
+      ],
+      "official_url": "https://www.zoomiami.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "zoo-tampa",
+      "name": "Zoo Tampa at Lowry Park",
+      "city": "Tampa",
+      "place": "Florida",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://zootampa.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "zoo-atlanta",
+      "name": "Zoo Atlanta",
+      "city": "Atlanta",
+      "place": "Georgia",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://zooatlanta.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "honolulu-zoo",
+      "name": "Honolulu Zoo",
+      "city": "Honolulu",
+      "place": "Hawaii",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.honoluluzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "indianapolis-zoo",
+      "name": "Indianapolis Zoo",
+      "city": "Indianapolis",
+      "place": "Indiana",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.indianapoliszoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "sedgwick-county-zoo",
+      "name": "Sedgwick County Zoo",
+      "city": "Wichita",
+      "place": "Kansas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.scz.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "topeka-zoo",
+      "name": "Topeka Zoo and Conservation Center",
+      "city": "Topeka",
+      "place": "Kansas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African",
+        "Asian"
+      ],
+      "official_url": "https://www.topeka.org/zoo/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "louisville-zoo",
+      "name": "Louisville Zoo",
+      "city": "Louisville",
+      "place": "Kentucky",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African",
+        "Asian"
+      ],
+      "official_url": "https://louisvillezoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "audubon-zoo",
+      "name": "Audubon Zoo",
+      "city": "New Orleans",
+      "place": "Louisiana",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://audubonnatureinstitute.org/zoo",
+      "kind": "zoo"
+    },
+    {
+      "slug": "maryland-zoo",
+      "name": "The Maryland Zoo in Baltimore",
+      "city": "Baltimore",
+      "place": "Maryland",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.marylandzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "buttonwood-park-zoo",
+      "name": "Buttonwood Park Zoo",
+      "city": "New Bedford",
+      "place": "Massachusetts",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.bpzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "dickerson-park-zoo",
+      "name": "Dickerson Park Zoo",
+      "city": "Springfield",
+      "place": "Missouri",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://dickersonparkzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "kansas-city-zoo",
+      "name": "Kansas City Zoo",
+      "city": "Kansas City",
+      "place": "Missouri",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.kansascityzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "saint-louis-zoo",
+      "name": "Saint Louis Zoo",
+      "city": "St. Louis",
+      "place": "Missouri",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.stlzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "omaha-zoo",
+      "name": "Omaha's Henry Doorly Zoo and Aquarium",
+      "city": "Omaha",
+      "place": "Nebraska",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.omahazoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "abq-biopark-zoo",
+      "name": "ABQ Biopark Zoo",
+      "city": "Albuquerque",
+      "place": "New Mexico",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.cabq.gov/artsculture/biopark/zoo",
+      "kind": "zoo"
+    },
+    {
+      "slug": "bronx-zoo",
+      "name": "Bronx Zoo",
+      "city": "Bronx",
+      "place": "New York",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://bronxzoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "rosamond-gifford-zoo",
+      "name": "Rosamond Gifford Zoo",
+      "city": "Syracuse",
+      "place": "New York",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.rosamondgiffordzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "seneca-park-zoo",
+      "name": "Seneca Park Zoo",
+      "city": "Rochester",
+      "place": "New York",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://senecaparkzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "north-carolina-zoo",
+      "name": "North Carolina Zoo",
+      "city": "Asheboro",
+      "place": "North Carolina",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.nczoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "cincinnati-zoo",
+      "name": "Cincinnati Zoo",
+      "city": "Cincinnati",
+      "place": "Ohio",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://cincinnatizoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "cleveland-metroparks-zoo",
+      "name": "Cleveland Metroparks Zoo",
+      "city": "Cleveland",
+      "place": "Ohio",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.clevelandmetroparks.com/zoo",
+      "kind": "zoo"
+    },
+    {
+      "slug": "columbus-zoo",
+      "name": "Columbus Zoo",
+      "city": "Powell",
+      "place": "Ohio",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://columbuszoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "toledo-zoo",
+      "name": "Toledo Zoological Gardens",
+      "city": "Toledo",
+      "place": "Ohio",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.toledozoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "oklahoma-city-zoo",
+      "name": "Oklahoma City Zoo",
+      "city": "Oklahoma City",
+      "place": "Oklahoma",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.okczoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "tulsa-zoo",
+      "name": "Tulsa Zoo",
+      "city": "Tulsa",
+      "place": "Oklahoma",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://tulsazoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "oregon-zoo",
+      "name": "Oregon Zoo",
+      "city": "Portland",
+      "place": "Oregon",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.oregonzoo.org/animals/asian-elephant",
+      "kind": "zoo"
+    },
+    {
+      "slug": "pittsburgh-zoo",
+      "name": "Pittsburgh Zoo and Aquarium",
+      "city": "Pittsburgh",
+      "place": "Pennsylvania",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.pittsburghzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "roger-williams-park-zoo",
+      "name": "Roger Williams Park Zoo",
+      "city": "Providence",
+      "place": "Rhode Island",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.rwpzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "knoxville-zoo",
+      "name": "Knoxville Zoological Gardens",
+      "city": "Knoxville",
+      "place": "Tennessee",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.knoxville-zoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "memphis-zoo",
+      "name": "Memphis Zoo",
+      "city": "Memphis",
+      "place": "Tennessee",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.memphiszoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "elephant-sanctuary-tennessee",
+      "name": "The Elephant Sanctuary in Tennessee",
+      "city": "Hohenwald",
+      "place": "Tennessee",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian",
+        "African"
+      ],
+      "official_url": "https://www.elephants.com/",
+      "kind": "sanctuary",
+      "note": "AZA lists The Elephant Sanctuary in Tennessee as an Accredited Related Facility. It is a sanctuary, not a traditional walk-up zoo exhibit. Confirm current visitor and viewing options on the official site."
+    },
+    {
+      "slug": "caldwell-zoo",
+      "name": "Caldwell Zoo",
+      "city": "Tyler",
+      "place": "Texas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.caldwellzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "cameron-park-zoo",
+      "name": "Cameron Park Zoo",
+      "city": "Waco",
+      "place": "Texas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.cameronparkzoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "dallas-zoo",
+      "name": "Dallas Zoo",
+      "city": "Dallas",
+      "place": "Texas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.dallaszoo.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "el-paso-zoo",
+      "name": "El Paso Zoo",
+      "city": "El Paso",
+      "place": "Texas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.elpasozoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "fort-worth-zoo",
+      "name": "Fort Worth Zoo",
+      "city": "Fort Worth",
+      "place": "Texas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.fortworthzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "houston-zoo",
+      "name": "Houston Zoo",
+      "city": "Houston",
+      "place": "Texas",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.houstonzoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "point-defiance-zoo",
+      "name": "Point Defiance Zoo",
+      "city": "Tacoma",
+      "place": "Washington",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://www.pdza.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "smithsonian-national-zoo",
+      "name": "Smithsonian National Zoo",
+      "city": "Washington",
+      "place": "Washington, D.C.",
+      "place_kind": "district",
+      "country": "United States",
+      "species": [
+        "Asian"
+      ],
+      "official_url": "https://nationalzoo.si.edu/animals/asian-elephant",
+      "kind": "zoo"
+    },
+    {
+      "slug": "milwaukee-county-zoo",
+      "name": "Milwaukee County Zoo",
+      "city": "Milwaukee",
+      "place": "Wisconsin",
+      "place_kind": "state",
+      "country": "United States",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.milwaukeezoo.org/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "zoo-de-granby",
+      "name": "Zoo de Granby",
+      "city": "Granby",
+      "place": "Quebec",
+      "place_kind": "province",
+      "country": "Canada",
+      "species": [
+        "African"
+      ],
+      "official_url": "https://www.zoodegranby.com/",
+      "kind": "zoo"
+    },
+    {
+      "slug": "africam-safari",
+      "name": "Africam Safari",
+      "city": "Puebla",
+      "place": "Mexico",
+      "place_kind": "country",
+      "country": "Mexico",
+      "species": [
+        "African",
+        "Asian"
+      ],
+      "official_url": "https://www.africam.com/",
+      "kind": "zoo"
+    }
+  ]
+}
