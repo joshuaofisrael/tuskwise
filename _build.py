@@ -12,13 +12,19 @@ SITE_URL = "https://tuskwise.com/"   # <- the ONLY place the base URL lives
 SITE_NAME = "TuskWise"
 LEGAL = "Joshua Israel Ventures LLC"
 GSC_TOKEN = "GJNmCtO-ITTkZ7nIhzAec9qveqPvQ24hSrZxLGKwuvc"          # Google Search Console verification token (meta tag); Joshua generates it in GSC
+# Kept intact for reversible restore. Animal-site legal hold: do not emit nonessential tracking or ads.
 GA_ID = "G-0NVFYH6S61"
-# Consent Mode v2: everything denied by default; gtag.js is injected only after the visitor accepts.
-GA_HEAD = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+ADSENSE_PUBLISHER_ID = "ca-pub-5681559774142917"  # kept; script not injected while LEGAL_HOLD_ADS is true
+CF_BEACON_TOKEN = "7d94343603ce4dd49e0a4807313dcc5b"    # kept; not emitted while LEGAL_HOLD_NONESSENTIAL_TRACKING is true
+LEGAL_HOLD_NONESSENTIAL_TRACKING = True  # disable GA4 + Cloudflare beacon sitewide until COPPA/counsel review
+LEGAL_HOLD_ADS = True                    # disable AdSense / personalized ads sitewide (ads.txt left intact/empty)
+LEGAL_HOLD_CHILD_CONTACT = True          # hold FormSubmit contact form; no child email/identifier collection channel
+# Consent Mode v2 scaffolding retained for restore. While LEGAL_HOLD_NONESSENTIAL_TRACKING, nothing fetches gtag.
+GA_HEAD_ACTIVE = ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
            "</script>")
-CONSENT_JS = r"""<script>(function(){var K='mtm-analytics-consent',G='""" + GA_ID + r"""',loaded=false;
-function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;document.head.appendChild(s);gtag('js',new Date());gtag('config',G,{anonymize_ip:true});}
+CONSENT_JS_ACTIVE = r"""<script>(function(){var K='mtm-analytics-consent',G='""" + GA_ID + r"""',loaded=false;
+function load(){if(loaded)return;loaded=true;gtag('consent','update',{analytics_storage:'granted'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;document.head.appendChild(s);gtag('js',new Date());gtag('config',G,{anonymize_ip:true,page_location:location.origin+location.pathname});}
 function wipe(){document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){var d=location.hostname.replace(/^www\./,'');['', ';domain=.'+d, ';domain='+d].forEach(function(x){document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+x;});}});}
 function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}
 function set(v){try{localStorage.setItem(K,v);}catch(e){}close();if(v==='granted')load();else{gtag('consent','update',{analytics_storage:'denied'});wipe();window['ga-disable-'+G]=true;}}
@@ -26,14 +32,24 @@ function show(){if(document.getElementById('mtm-consent'))return;var d=document.
 d.innerHTML='<p>We use Google Analytics cookies to count visits, only if you agree. <a href="/privacy.html#ga4">Privacy policy</a></p><button type="button" class="acc">Accept</button> <button type="button" class="rej">Decline</button>';
 d.querySelector('.acc').onclick=function(){set('granted');};d.querySelector('.rej').onclick=function(){set('denied');};document.body.appendChild(d);}
 var v=null;try{v=localStorage.getItem(K);}catch(e){}
-if(v==='granted')load();else if(v!=='denied')show();
+if(navigator.globalPrivacyControl){set('denied');}
+else if(v==='granted')load();else if(v!=='denied')show();
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});})();</script>"""
+# Hold mode: no gtag/beacon fetch; Cookie settings explains the hold (Accept/Reject do not load trackers).
+CONSENT_JS_HOLD = r"""<script>(function(){
+function close(){var b=document.getElementById('mtm-consent');if(b)b.remove();}
+function show(){if(document.getElementById('mtm-consent'))return;var d=document.createElement('div');d.id='mtm-consent';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookie settings');
+d.innerHTML='<p>Nonessential tracking and personalized ads are disabled sitewide on TuskWise during a privacy legal hold (including Google Analytics 4, AdSense and the Cloudflare Web Analytics beacon). No nonessential third-party tracking scripts are loaded. Game high scores stay in your browser only. <a href="/privacy.html#cookies">Privacy policy</a></p><button type="button" class="acc">Accept</button> <button type="button" class="rej">Reject</button>';
+d.querySelector('.acc').onclick=close;d.querySelector('.rej').onclick=close;document.body.appendChild(d);}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-consent-open]');if(t){e.preventDefault();show();}});
+})();</script>"""
 CONSENT_CSS = ("<style>#mtm-consent{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:34rem;margin:auto;background:#1a1464;color:#fff;"
                "padding:1rem;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.3);z-index:999;font-size:.95rem}"
                "#mtm-consent p{margin:0 0 .6rem}#mtm-consent a{color:#ffe566}#mtm-consent button{font:inherit;padding:.45rem 1rem;border-radius:8px;border:2px solid #fff;cursor:pointer}"
                "#mtm-consent .acc{background:#ffe566;color:#1a1464;border-color:#ffe566}#mtm-consent .rej{background:transparent;color:#fff}"
                "#mtm-consent button:focus-visible{outline:3px solid #ff3b7a;outline-offset:2px}</style>")
-CF_BEACON_TOKEN = "7d94343603ce4dd49e0a4807313dcc5b"    # Cloudflare Web Analytics beacon token; empty = no beacon emitted
+GA_HEAD = "" if LEGAL_HOLD_NONESSENTIAL_TRACKING else GA_HEAD_ACTIVE
+CONSENT_JS = CONSENT_JS_HOLD if LEGAL_HOLD_NONESSENTIAL_TRACKING else CONSENT_JS_ACTIVE
 INDEXNOW_KEY = "e431c862123afb33b22681739bf0f4c8"
 FORM_EMAIL = "joshuaofisrael@gmail.com"
 
@@ -173,7 +189,10 @@ def related_block(related_ids, by_out, prefix, limit=4, heading="Keep reading"):
             continue
         href = prefix + r
         thumb = related_thumb(r, href, prefix)
-        items.append(f'<li>{thumb}<div><a href="{href}">{esc(t.get("short", t["h1"]))}</a></div></li>')
+        # Label AI-related thumbs in context (image-policy link beside the thumb).
+        policy = (f' <a href="{prefix}image-policy/" class="image-policy-link">Image policy</a>'
+                  if r in AI_PAGES and thumb else "")
+        items.append(f'<li>{thumb}{policy}<div><a href="{href}">{esc(t.get("short", t["h1"]))}</a></div></li>')
     if not items:
         return ""
     return (f'<aside class="related related-thumbs" aria-label="Related reading">'
@@ -298,14 +317,28 @@ def header(active, prefix, absolute=False):
             '<button class="menu" aria-label="Menu" onclick="document.body.classList.toggle(\'open\')">&#9776;</button>'
             f'<nav aria-label="Main">{"".join(links)}</nav></header>')
 
-def footer(prefix, absolute=False):
+def footer(prefix, absolute=False, child_directed=False):
     base = BASE_PATH if absolute else prefix
     beacon = ""
-    if CF_BEACON_TOKEN:
+    if CF_BEACON_TOKEN and not LEGAL_HOLD_NONESSENTIAL_TRACKING:
         beacon = ("<script defer src='https://static.cloudflareinsights.com/beacon.min.js' "
                   "data-cf-beacon='{\"token\": \"" + CF_BEACON_TOKEN + "\"}'></script>")
-    return (f'<footer>{PRINTS}<section class="contact-us" id="contact-us"><h2>Contact us</h2><p>Questions, corrections or ideas? Email '
-            f'<a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a> or use our <a href="{base}contact.html">contact form</a>.</p></section>'
+    if LEGAL_HOLD_CHILD_CONTACT:
+        if child_directed:
+            contact_blurb = (
+                '<p>Games and classroom materials are for classroom and family use without sign-up. '
+                'We do not collect emails or other personal identifiers from children. '
+                f'Adults and teachers: see <a href="{base}contact.html">Contact</a> or our '
+                f'<a href="{base}privacy.html#children">privacy policy</a>.</p>')
+        else:
+            contact_blurb = (
+                f'<p>Adults and teachers may use our <a href="{base}contact.html">contact page</a>. '
+                'We do not collect personal information from children under 13. '
+                f'See our <a href="{base}privacy.html#children">privacy policy</a>.</p>')
+    else:
+        contact_blurb = (f'<p>Questions, corrections or ideas? Email <a href="mailto:{FORM_EMAIL}">{FORM_EMAIL}</a> '
+                         f'or use our <a href="{base}contact.html">contact form</a>.</p>')
+    return (f'<footer>{PRINTS}<section class="contact-us" id="contact-us"><h2>Contact us</h2>{contact_blurb}</section>'
             f'<p class="flinks"><a href="{base}terms.html">Terms</a> &middot; <a href="{base}privacy.html">Privacy</a> &middot; '
             f'<a href="{base}disclaimer.html">Disclaimer</a> &middot; <a href="{base}disclosure.html">Editorial &amp; sourcing policy</a> &middot; '
             f'<a href="{base}image-policy/">Image policy</a> &middot; '
@@ -401,7 +434,7 @@ def render(p, by_out):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in p["faq"]]}))
     parts.append("</head><body>")
     parts.append(header(p.get("nav", ""), prefix))
-    noads = kind == "learning" or p.get("noads")
+    noads = kind == "learning" or p.get("noads") or LEGAL_HOLD_ADS
     parts.append('<main>' if noads else '<!-- AD SLOT: top banner (reserved, no ad code) --><div class="ad-slot" data-slot="top" hidden></div><main>')
     # breadcrumb trail (visible)
     if out != "index.html" and not noindex:
@@ -453,8 +486,11 @@ def render(p, by_out):
         parts.append(cite_box(p, canonical, prefix))
     if kind == "learning":
         parts.append(f'<p class="meta">Free for classroom use. Printed from {SITE_URL}{"" if out == "index.html" else out.replace("index.html", "")} &middot; {SITE_NAME}.</p>')
+    # Ad slots stay reserved only when ads are not on hold; LEGAL_HOLD_ADS never injects AdSense (ads.txt stays intact/empty).
     parts.append('</main>' if noads else '<!-- AD SLOT: in-content (reserved, no ad code) --><div class="ad-slot" data-slot="content-bottom" hidden></div></main>')
-    parts.append(footer(prefix))
+    child_directed = (kind in ("learning", "game", "games-hub")
+                      or out.startswith("teachers/") or out.startswith("games/"))
+    parts.append(footer(prefix, child_directed=child_directed))
     return "".join(parts)
 
 def notfound():
