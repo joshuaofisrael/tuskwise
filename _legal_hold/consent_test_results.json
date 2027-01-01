@@ -1,0 +1,477 @@
+{
+  "note": "Real geo-IP cannot be simulated; locale/timezone only.",
+  "local": [
+    {
+      "url": "http://127.0.0.1:41051/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/games/index.html",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/games/index.html",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/games/index.html",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/teachers/index.html",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/teachers/index.html",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/teachers/index.html",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/privacy.html",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/privacy.html",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    },
+    {
+      "url": "http://127.0.0.1:41051/privacy.html",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "thirdPartyUnique": [],
+      "counts": {
+        "before": 0,
+        "afterReject": 0,
+        "afterAccept": 0
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {}
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {}
+        }
+      },
+      "pass": true
+    }
+  ],
+  "live": [
+    {
+      "url": "https://tuskwise.com/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "thirdPartyUnique": [
+        "https://www.googletagmanager.com/gtag/js?id=G-0NVFYH6S61",
+        "https://static.cloudflareinsights.com/beacon.min.js",
+        "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+        "https://www.google-analytics.com/g/collect?v=2&tid=G-0NVFYH6S61&gtm=45je6cg1v9283854504za208zd9283854504xf1&_p=1798771210436&gcs=G101&gcd=13p3t3p3p5l1&npa=1&dma_cps=-&dma=0&cid=499979217.1798771211&frm=0&ngs=1&pscdl=denied&rcb=1&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115938466~115938468~120213116~120385422~124411062~125040403~125040411&sid=1798771210&sct=1&seg=0&dl=https%3A%2F%2Ftuskwise.com%2F&dt=TuskWise%3A%20Elephant%20Facts%2C%20Species%2C%20Behavior%20%26%20Conservation&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&ep.anonymize_ip=true&tfd=312",
+        "https://cloudflareinsights.com/cdn-cgi/rum"
+      ],
+      "counts": {
+        "before": 5,
+        "afterReject": 5,
+        "afterAccept": 5
+      },
+      "snapshots": {
+        "before": {
+          "label": "before_interaction",
+          "cookies": [
+            "_ga_0NVFYH6S61",
+            "_ga"
+          ],
+          "localStorage": {}
+        },
+        "afterReject": {
+          "label": "after_reject",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterWithdraw": {
+          "label": "after_withdraw",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "denied"
+          }
+        },
+        "afterAccept": {
+          "label": "after_accept",
+          "cookies": [],
+          "localStorage": {
+            "mtm-analytics-consent": "granted"
+          }
+        }
+      },
+      "pass": false
+    }
+  ]
+}

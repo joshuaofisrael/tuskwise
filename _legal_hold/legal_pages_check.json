@@ -1,0 +1,150 @@
+{
+  "inventory": [
+    {
+      "page": "privacy.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "terms.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "disclaimer.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "disclosure.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "contact.html",
+      "exists": true,
+      "hasLLC": false,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": true
+    },
+    {
+      "page": "about.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "editorial-policy.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "image-policy/index.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    },
+    {
+      "page": "credits/index.html",
+      "exists": true,
+      "hasLLC": true,
+      "claimsGA4Active": false,
+      "claimsAdsActive": false,
+      "documentsChildren": true,
+      "hasFormSubmitActive": false,
+      "hasGtagScript": false,
+      "hasBeacon": false,
+      "formSubmitPreservedInCommentOnly": false
+    }
+  ],
+  "linkResults": [
+    {
+      "page": "privacy.html",
+      "linkCount": 41,
+      "brokenInternal": []
+    },
+    {
+      "page": "contact.html",
+      "linkCount": 35,
+      "brokenInternal": []
+    },
+    {
+      "page": "about.html",
+      "linkCount": 48,
+      "brokenInternal": []
+    },
+    {
+      "page": "disclaimer.html",
+      "linkCount": 43,
+      "brokenInternal": []
+    },
+    {
+      "page": "disclosure.html",
+      "linkCount": 45,
+      "brokenInternal": []
+    },
+    {
+      "page": "games/index.html",
+      "linkCount": 43,
+      "brokenInternal": []
+    },
+    {
+      "page": "teachers/index.html",
+      "linkCount": 83,
+      "brokenInternal": []
+    }
+  ],
+  "checkedAt": "2027-01-01T02:39:19.582Z"
+}
